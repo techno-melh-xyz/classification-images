@@ -1,0 +1,127 @@
+{
+  "format": "melh-int8-v1",
+  "title": "Intel Image Classification – photos de paysages",
+  "source": "https://www.kaggle.com/datasets/puneet6060/intel-image-classification",
+  "seed": 42,
+  "dimension": 1280,
+  "extractor": {
+    "type": "mobilenet_v2_torchvision_v1",
+    "file": "extractor.onnx",
+    "input": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "resize": "stretch-bilinear",
+    "mean": [
+      0.48500001430511475,
+      0.4560000002384186,
+      0.4059999883174896
+    ],
+    "std": [
+      0.2290000021457672,
+      0.2240000069141388,
+      0.22499999403953552
+    ]
+  },
+  "quantization": "int8 per row, renormalized L2 during training",
+  "classes": [
+    {
+      "name": "Bâtiment",
+      "source_class": "buildings",
+      "train": {
+        "offset": 0,
+        "count": 2000
+      },
+      "validation": {
+        "offset": 2000,
+        "count": 100
+      },
+      "test": {
+        "offset": 2100,
+        "count": 100
+      }
+    },
+    {
+      "name": "Forêt",
+      "source_class": "forest",
+      "train": {
+        "offset": 2200,
+        "count": 2000
+      },
+      "validation": {
+        "offset": 4200,
+        "count": 100
+      },
+      "test": {
+        "offset": 4300,
+        "count": 100
+      }
+    },
+    {
+      "name": "Glacier",
+      "source_class": "glacier",
+      "train": {
+        "offset": 4400,
+        "count": 2000
+      },
+      "validation": {
+        "offset": 6400,
+        "count": 100
+      },
+      "test": {
+        "offset": 6500,
+        "count": 100
+      }
+    },
+    {
+      "name": "Montagne",
+      "source_class": "mountain",
+      "train": {
+        "offset": 6600,
+        "count": 2000
+      },
+      "validation": {
+        "offset": 8600,
+        "count": 100
+      },
+      "test": {
+        "offset": 8700,
+        "count": 100
+      }
+    },
+    {
+      "name": "Mer",
+      "source_class": "sea",
+      "train": {
+        "offset": 8800,
+        "count": 2000
+      },
+      "validation": {
+        "offset": 10800,
+        "count": 100
+      },
+      "test": {
+        "offset": 10900,
+        "count": 100
+      }
+    },
+    {
+      "name": "Rue",
+      "source_class": "street",
+      "train": {
+        "offset": 11000,
+        "count": 2000
+      },
+      "validation": {
+        "offset": 13000,
+        "count": 100
+      },
+      "test": {
+        "offset": 13100,
+        "count": 100
+      }
+    }
+  ]
+}

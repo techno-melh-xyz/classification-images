@@ -1,1 +1,7 @@
-
+kagglehub>=0.3.8
+numpy>=1.26
+Pillow>=10.3
+torch>=2.5
+torchvision>=0.20
+onnx>=1.16
+onnxruntime>=1.19
